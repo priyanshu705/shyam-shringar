@@ -8,6 +8,7 @@ import { Heart, Menu, Search, ShoppingBag, X, Phone, Mail, MapPin } from "lucide
 import { categories } from "@/lib/catalog";
 import { useStore } from "@/lib/store";
 import { PeacockFeather } from "./motifs";
+import { MegaMenu, SearchOverlay } from "./Premium";
 
 const announcements = [
   "✦ Extra 5% off on every prepaid order ✦",
@@ -21,7 +22,7 @@ export function Logo({ light = false }: { light?: boolean }) {
     <Link href="/" className="group flex items-center gap-2" aria-label="Shyam Shringar home">
       <PeacockFeather className="h-10 w-4 -rotate-12 transition group-hover:rotate-0" />
       <span className="leading-none">
-        <span className={`block font-royal text-lg tracking-[0.18em] sm:text-xl ${light ? "text-cream-50" : "text-peacock-900"}`}>
+        <span className={`block font-royal text-[15px] tracking-[0.14em] sm:text-xl sm:tracking-[0.18em] ${light ? "text-cream-50" : "text-peacock-900"}`}>
           SHYAM SHRINGAR
         </span>
         <span className={`block font-hindi text-[11px] ${light ? "text-gold-300" : "text-gold-600"}`}>श्याम श्रृंगार · by Devastram</span>
@@ -35,6 +36,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [msg, setMsg] = useState(0);
+  const [search, setSearch] = useState(false);
+  const [mega, setMega] = useState(false);
   const path = usePathname();
   const overHero = path === "/" && !scrolled;
 
@@ -76,31 +79,34 @@ export function Header() {
         </AnimatePresence>
       </div>
       <header
+        onMouseLeave={() => setMega(false)}
         className={`sticky top-0 z-50 transition-all duration-500 ${
-          overHero ? "bg-transparent" : "border-b border-gold-500/20 bg-cream-50/85 shadow-[0_8px_30px_-20px_rgba(7,37,48,.5)] backdrop-blur-xl"
+          overHero && !mega ? "bg-transparent" : mega ? "border-b border-gold-500/20 bg-cream-50" : "border-b border-gold-500/20 bg-cream-50/85 shadow-[0_8px_30px_-20px_rgba(7,37,48,.5)] backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5">
           <button className="lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
-            <Menu className={overHero ? "text-cream-50" : "text-peacock-900"} />
+            <Menu className={overHero && !mega ? "text-cream-50" : "text-peacock-900"} />
           </button>
-          <Logo light={overHero} />
+          <Logo light={overHero && !mega} />
           <nav className="hidden items-center gap-7 lg:flex">
-            {nav.map((n) => (
+            {nav.map((n, i) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`group relative text-[13px] font-medium tracking-wide ${overHero ? "text-cream-50" : "text-peacock-900"}`}
+                onMouseEnter={() => setMega(i === 0)}
+                className={`group relative text-[13px] font-medium tracking-wide ${overHero && !mega ? "text-cream-50" : "text-peacock-900"}`}
               >
                 {n.label}
+                {i === 0 && <span className="ml-1 text-[9px] text-gold-500">▼</span>}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-gold-500 transition-all duration-500 group-hover:w-full" />
               </Link>
             ))}
           </nav>
-          <div className={`flex items-center gap-4 ${overHero ? "text-cream-50" : "text-peacock-900"}`}>
-            <Link href="/shop" aria-label="Search" className="hidden sm:block">
+          <div className={`flex items-center gap-4 ${overHero && !mega ? "text-cream-50" : "text-peacock-900"}`}>
+            <button onClick={() => setSearch(true)} aria-label="Search">
               <Search className="h-5 w-5" />
-            </Link>
+            </button>
             <Link href="/wishlist" aria-label="Wishlist" className="relative">
               <Heart className="h-5 w-5" />
               {wishlist.length > 0 && (
@@ -126,7 +132,9 @@ export function Header() {
             </button>
           </div>
         </div>
+        <MegaMenu open={mega} onEnter={() => setMega(true)} onLeave={() => setMega(false)} />
       </header>
+      <SearchOverlay open={search} onClose={() => setSearch(false)} />
 
       <AnimatePresence>
         {open && (

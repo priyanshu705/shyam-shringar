@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { SizePicker } from "./SizePicker";
 import { ProductCard } from "./ProductCard";
 import { Divider, SectionTitle } from "./motifs";
+import { useRecentlyViewed } from "./Premium";
 
 function Accordion({ title, children, open: o = false }: { title: string; children: React.ReactNode; open?: boolean }) {
   const [open, setOpen] = useState(o);
@@ -31,6 +32,7 @@ function Accordion({ title, children, open: o = false }: { title: string; childr
 
 export function ProductView({ p, same, look }: { p: Product; same: Product[]; look: Product[] }) {
   const { add, toggleWish, isWished } = useStore();
+  const recent = useRecentlyViewed(p.handle);
   const [i, setI] = useState(0);
   const [size, setSize] = useState(p.available[0] ?? "Default Title");
   const [qty, setQty] = useState(1);
@@ -212,6 +214,24 @@ export function ProductView({ p, same, look }: { p: Product; same: Product[]; lo
             {same.map((x, j) => (
               <ProductCard key={x.handle} p={x} index={j} />
             ))}
+          </div>
+        </section>
+      )}
+
+      {recent.length > 0 && (
+        <section className="border-t border-gold-500/20 bg-cream-100 py-16">
+          <div className="mx-auto max-w-7xl px-5">
+            <p className="text-center font-royal text-xs tracking-[0.35em] text-peacock-600">RECENTLY VIEWED</p>
+            <div className="no-scrollbar mt-8 flex justify-center gap-5 overflow-x-auto">
+              {recent.slice(0, 6).map((x) => (
+                <Link key={x.handle} href={`/product/${x.handle}`} className="group w-36 shrink-0 text-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img(x.images[0], 300)} alt="" className="aspect-[4/5] w-full rounded-t-full rounded-b-xl object-cover ring-1 ring-gold-500/30 transition group-hover:-translate-y-1" />
+                  <p className="mt-2 truncate font-display text-base text-peacock-900">{shortTitle(x.title)}</p>
+                  <p className="text-xs text-ink/60">{inr(x.price)}</p>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}

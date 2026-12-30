@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import { ProductCard } from "./ProductCard";
 import { Divider, Flute, Mandala, PeacockFeather, SectionTitle } from "./motifs";
 import { Reveal } from "./Reveal";
+import { GoldDust } from "./Premium";
 
 /* ───────────────────────── HERO ───────────────────────── */
 export function Hero() {
@@ -41,6 +42,7 @@ export function Hero() {
       <motion.div style={{ x: useTransform(sx, (v) => v * -40), y: useTransform(sy, (v) => v * -40) }} className="pointer-events-none absolute left-[44%] top-24 hidden xl:block">
         <PeacockFeather className="h-80 w-28 animate-float opacity-70" />
       </motion.div>
+      <GoldDust />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-peacock-950 to-transparent" />
 
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 lg:grid-cols-[1.1fr_1fr]">

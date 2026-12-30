@@ -5,6 +5,7 @@ import { StoreProvider } from "@/lib/store";
 import { Footer, Header, WhatsAppFab } from "@/components/Chrome";
 import { CartDrawer, QuickView, Toast } from "@/components/Overlays";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { CursorGlow, Preloader, ScrollProgress } from "@/components/Premium";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-cormorant" });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-cinzel" });
@@ -23,6 +24,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <StoreProvider>
           <SmoothScroll />
+          <Preloader />
+          <ScrollProgress />
+          <CursorGlow />
           <Header />
           <main>{children}</main>
           <Footer />
