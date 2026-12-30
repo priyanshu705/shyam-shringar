@@ -457,7 +457,7 @@ export function CraftStory() {
         <h2 className="mt-4 font-display text-5xl leading-tight text-peacock-900">Every stitch is a small act of seva</h2>
         <p className="mt-6 leading-relaxed text-ink/70">
           Each poshak is hand embroidered with zari, sequins and stonework on premium fabric, then quality checked three times before it
-          leaves our studio. What began as one mother&apos;s devotion has grown into a house trusted by more than 15,000 families
+          leaves our studio. Today it is a house trusted by more than 15,000 families
           to dress their Thakurji.
         </p>
         <div className="mt-10 grid grid-cols-3 gap-6 border-t border-gold-500/30 pt-8">

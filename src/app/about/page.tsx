@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-3xl px-5">
           <p className="font-hindi text-2xl text-gold-400">हमारी कथा</p>
           <h1 className="mt-3 font-display text-5xl leading-tight sm:text-7xl">
-            Born from a mother&apos;s <span className="gold-text italic">devotion</span>
+            Crafted with <span className="gold-text italic">devotion</span>
           </h1>
           <p className="mt-6 text-lg text-cream-100/75">
             Shyam Shringar is the Shri Krishna house of Devastram, the deity-wear label trusted by more than 15,000 families across India.
@@ -28,17 +28,16 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 lg:grid-cols-2">
         <Reveal>
-          <p className="font-royal text-xs tracking-[0.35em] text-peacock-600">THE FOUNDER</p>
-          <h2 className="mt-3 font-display text-5xl text-peacock-900">Priyansha Mittal</h2>
+          <p className="font-royal text-xs tracking-[0.35em] text-peacock-600">THE HOUSE</p>
+          <h2 className="mt-3 font-display text-5xl text-peacock-900">A home for Thakurji&apos;s shringar</h2>
           <div className="mt-6 space-y-4 leading-relaxed text-ink/75">
             <p>
-              Devastram began in the middle of motherhood. After the arrival of her twins, Priyansha wanted to build something of her own,
-              close to her children and deeply tied to her faith.
+              Shyam Shringar was created for devotees who see dressing their Thakurji as an act of love. Every poshak, mukut and bansuri
+              is designed to make the daily darshan in your home mandir feel like a festival.
             </p>
             <p>
-              With a background in marketing and a love for spirituality and tradition, she started crafting premium, handcrafted dresses for
-              deities from her home. That small venture grew into Devastram, a brand devoted to bringing divine grace and prosperity into
-              every home.
+              Each piece is handcrafted with zari, sequins and stonework on premium fabric, and quality checked three times before it
+              reaches you, so Laddu Gopal and the Yugal Sarkar are adorned in nothing less than royal attire.
             </p>
           </div>
         </Reveal>
